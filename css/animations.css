@@ -1,1 +1,345 @@
-/* Animations - To be implemented later */
+/* Animations & Transitions */
+
+/* ==================== */
+/* Fade-In Animations */
+/* ==================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==================== */
+/* Landing Animation */
+/* ==================== */
+
+.landing-content {
+    animation: fadeIn 1.2s ease-out;
+}
+
+.landing-title {
+    animation: fadeInDown 1s ease-out 0.2s both;
+}
+
+.landing-subtitle {
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.scroll-hint {
+    animation: fadeIn 1s ease-out 1s both, bounce 2s infinite 2s;
+}
+
+/* ==================== */
+/* Scroll-Triggered Animations */
+/* ==================== */
+
+/* Elements that fade in on scroll */
+.fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animations for grid items */
+.stagger-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stagger-fade-in.is-visible {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Delay classes for staggered animations */
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+.delay-5 {
+    animation-delay: 0.5s;
+}
+
+.delay-6 {
+    animation-delay: 0.6s;
+}
+
+/* ==================== */
+/* Navigation Animations */
+/* ==================== */
+
+.nav {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.nav.hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.nav-links li {
+    animation: fadeInDown 0.5s ease-out both;
+}
+
+.nav-links li:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.nav-links li:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.nav-links li:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.nav-links li:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.theme-toggle {
+    animation: fadeIn 0.5s ease-out 0.5s both;
+}
+
+/* ==================== */
+/* Card Hover Animations */
+/* ==================== */
+
+.about-card,
+.project-card,
+.fragment-card,
+.connect-link {
+    transition: transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+}
+
+/* Subtle lift on hover */
+.about-card:hover,
+.fragment-card:hover,
+.connect-link:hover {
+    transform: translateY(-4px);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ==================== */
+/* Loading State */
+/* ==================== */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.loading {
+    background: linear-gradient(
+        90deg,
+        var(--background-base) 0%,
+        var(--background-elevated) 50%,
+        var(--background-base) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ==================== */
+/* Theme Transition */
+/* ==================== */
+
+body,
+.nav,
+.about-card,
+.project-card,
+.fragment-card,
+.footer {
+    transition: background-color var(--transition-base),
+        color var(--transition-base),
+        border-color var(--transition-base);
+}
+
+/* ==================== */
+/* Parallax Elements */
+/* ==================== */
+
+.parallax {
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+/* ==================== */
+/* Cursor Effects */
+/* ==================== */
+
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-tooltip);
+    transition: width 0.2s, height 0.2s, border-color 0.2s;
+    opacity: 0;
+}
+
+.custom-cursor.active {
+    opacity: 1;
+}
+
+.custom-cursor.hover {
+    width: 40px;
+    height: 40px;
+    border-color: var(--accent-secondary);
+}
+
+.custom-cursor-dot {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background-color: var(--accent-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-tooltip);
+    transition: background-color 0.2s;
+    opacity: 0;
+}
+
+.custom-cursor-dot.active {
+    opacity: 1;
+}
+
+/* ==================== */
+/* Pulse Animation */
+/* ==================== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ==================== */
+/* Reduced Motion */
+/* ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .landing-title,
+    .landing-subtitle,
+    .scroll-hint,
+    .nav-links li,
+    .theme-toggle {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    .fade-in-on-scroll,
+    .stagger-fade-in {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .custom-cursor,
+    .custom-cursor-dot {
+        display: none !important;
+    }
+}
